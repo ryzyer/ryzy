@@ -31,7 +31,7 @@ button{font:inherit;cursor:pointer}
 .check-wrap input{appearance:none;width:23px;height:23px;border:1.5px solid #65758d;border-radius:6px;margin:0;background:transparent;cursor:pointer}
 .check-wrap input:checked{background:var(--green);border-color:var(--green)}
 .check-wrap input:checked:after{content:"✓";display:block;color:#07140e;text-align:center;font-size:17px;font-weight:800;line-height:21px}
-.day.done{border-color:#356c55}
+.day.done{border-color:#26354b;opacity:.48}
 .day.done .day-number{color:var(--green)}
 .notes{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:7px}
 .notes input{width:100%;min-width:0;background:var(--panel2);border:1px solid transparent;border-radius:8px;color:var(--text);padding:10px 11px;font:inherit;font-size:12px;outline:none}
