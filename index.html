@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RYZYER">
+  <meta name="description" content="RYZYER 40-day TP checklist">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>RYZYER | TP Checklist</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">TRADING JOURNAL</p>
+        <h1>RYZYER</h1>
+        <p class="subtitle">چک‌لیست هدف سود ۴۰ روزه</p>
+      </div>
+      <button id="backupBtn" class="small-btn" type="button">پشتیبان‌گیری</button>
+    </header>
+
+    <section class="summary" aria-label="خلاصه پیشرفت">
+      <div class="summary-line">
+        <span>پیشرفت</span>
+        <strong id="progressText">۰ از ۴۰ روز</strong>
+      </div>
+      <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+      <div class="summary-bottom">
+        <span>TP تکمیل‌شده</span>
+        <strong id="earnedText">$0.00</strong>
+        <span class="total-label">از $1,436.74</span>
+      </div>
+    </section>
+
+    <section class="list-head">
+      <h2>برنامه روزانه</h2>
+      <span>پس از رسیدن به هدف، تیک بزن</span>
+    </section>
+
+    <section id="days" class="days" aria-live="polite"></section>
+
+    <footer>
+      <p>اطلاعات روی همین دستگاه ذخیره می‌شود.</p>
+      <div class="footer-actions">
+        <button id="restoreBtn" class="text-btn" type="button">بازیابی پشتیبان</button>
+        <button id="resetBtn" class="text-btn danger" type="button">پاک‌کردن همه اطلاعات</button>
+      </div>
+      <input id="restoreInput" type="file" accept="application/json,.json" hidden>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
