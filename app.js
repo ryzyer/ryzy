@@ -20,7 +20,11 @@ function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); 
 function money(n){return "$"+Number(n).toFixed(2);}
 function render(){
   daysEl.innerHTML = "";
-  targets.forEach((amount,i)=>{
+  const orderedIndexes = targets.map((_,i)=>i).sort((a,b)=>
+    Number(state.days[a].done) - Number(state.days[b].done) || a-b
+  );
+  orderedIndexes.forEach(i=>{
+    const amount = targets[i];
     const data=state.days[i];
     const card=document.createElement("article");
     card.className="day"+(data.done?" done":"");
@@ -41,7 +45,11 @@ function render(){
       </div>`;
     const checkbox=card.querySelector('input[type="checkbox"]');
     const notes=card.querySelectorAll('.notes input');
-    checkbox.addEventListener("change",()=>{data.done=checkbox.checked;card.classList.toggle("done",data.done);saveState();});
+    checkbox.addEventListener("change",()=>{
+      data.done=checkbox.checked;
+      saveState();
+      render();
+    });
     notes[0].value=data.note1; notes[1].value=data.note2;
     notes[0].addEventListener("input",()=>{data.note1=notes[0].value;saveState();});
     notes[1].addEventListener("input",()=>{data.note2=notes[1].value;saveState();});
